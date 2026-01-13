@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LandCare Rent | Solusi Sewa Alat Pertanahan Profesional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .bg-navy { background-color: #001f3f; }
+        .text-navy { color: #001f3f; }
+        .border-navy { border-color: #001f3f; }
+        .hover-navy:hover { background-color: #002d5a; }
+        .modal { transition: opacity 0.25s ease; pointer-events: none; opacity: 0; }
+        .modal.active { opacity: 1; pointer-events: auto; }
+        body.modal-active { overflow: hidden; }
+        .payment-option.selected { border-color: #2563eb; background-color: #eff6ff; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .qris-frame { border: 10px solid white; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+        .bg-pattern { background-image: radial-gradient(#2563eb 0.5px, transparent 0.5px); background-size: 10px 10px; }
+        .step-card:hover .step-number { transform: scale(1.1) rotate(5deg); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigasi -->
+    <nav class="bg-navy text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-mountain-sun text-2xl text-blue-400"></i>
+                <span class="text-xl font-bold tracking-wider">LandCare Rent</span>
+            </div>
+            <div class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#beranda" class="hover:text-blue-300">Beranda</a>
+                <a href="#katalog" class="hover:text-blue-300">Daftar Alat</a>
+                <a href="#harga" class="hover:text-blue-300">Harga Sewa</a>
+                <a href="#syarat" class="hover:text-blue-300">Syarat & Cara</a>
+            </div>
+            <div class="flex items-center space-x-4" id="nav-auth-section">
+                <button onclick="toggleModal('login-modal')" class="bg-blue-600 px-5 py-2 rounded-lg hover:bg-blue-700 transition font-bold text-sm">Login / Registrasi</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="bg-navy text-white py-24 px-4 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-pattern"></div>
+        <div class="container mx-auto flex flex-col md:flex-row items-center relative z-10">
+            <div class="md:w-1/2 space-y-6">
+                <div class="inline-block bg-blue-500/20 text-blue-300 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Pusat Rental Alat Survey Terpercaya</div>
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">Satu Klik,<br><span class="text-blue-400">Alat Survey Siap Dipakai</span></h1>
+                <p class="text-lg text-blue-100 max-w-lg">Sewa alat survey kualitas premium dengan kalibrasi rutin. Melayani harian, mingguan, hingga bulanan dengan dukungan teknis profesional.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#katalog" class="bg-white text-navy px-8 py-3 rounded-xl font-bold hover:bg-gray-100 transition shadow-xl">Lihat Katalog</a>
+                    <a href="#syarat" class="border border-blue-400 text-blue-100 px-8 py-3 rounded-xl font-bold hover:bg-blue-900 transition">Panduan Sewa</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 mt-12 md:mt-0 flex justify-center">
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-blue-500/30 blur-2xl rounded-full"></div>
+                    <img src="https://img.sanishtech.com/u/a409915e820420cf7c23790fc56a0fb1.jpg" alt="Alat Survey Profesional" class="rounded-3xl shadow-2xl relative z-10 border-8 border-white/5 w-full max-w-md transform hover:scale-105 transition duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROSEDUR SEWA -->
+    <section id="syarat" class="py-20 bg-white border-b">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-navy">Cara Sewa & Prosedur</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto mt-4 mb-6"></div>
+                <p class="text-gray-500 text-sm">Proses mudah untuk mendukung kelancaran proyek Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-20">
+                <div class="step-card group text-center p-6">
+                    <div class="step-number w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl font-black transition-all duration-300">1</div>
+                    <h4 class="font-bold text-navy mb-2">Pilih Alat</h4>
+                    <p class="text-xs text-gray-500">Pilih alat yang dibutuhkan dari katalog kami.</p>
+                </div>
+                <div class="step-card group text-center p-6">
+                    <div class="step-number w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl font-black transition-all duration-300">2</div>
+                    <h4 class="font-bold text-navy mb-2">Sewa Sekarang</h4>
+                    <p class="text-xs text-gray-500">Klik tombol sewa dan konfirmasi melalui Gmail.</p>
+                </div>
+                <div class="step-card group text-center p-6">
+                    <div class="step-number w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl font-black transition-all duration-300">3</div>
+                    <h4 class="font-bold text-navy mb-2">Verifikasi</h4>
+                    <p class="text-xs text-gray-500">Admin akan memverifikasi email dan pesanan Anda.</p>
+                </div>
+                <div class="step-card group text-center p-6">
+                    <div class="step-number w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl font-black transition-all duration-300">4</div>
+                    <h4 class="font-bold text-navy mb-2">Ambil / Kirim</h4>
+                    <p class="text-xs text-gray-500">Alat siap digunakan untuk kebutuhan proyek Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Katalog Alat -->
+    <section id="katalog" class="container mx-auto px-4 py-20">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="text-3xl font-bold text-navy">Katalog Alat Survey Terlengkap</h2>
+            <div class="w-20 h-1 bg-blue-600 mx-auto mt-4 mb-6"></div>
+            <p class="text-gray-500">Peralatan akurat dengan kalibrasi rutin untuk hasil maksimal.</p>
+        </div>
+        
+        <!-- Filter Kategori -->
+        <div class="flex flex-wrap justify-center gap-4 mb-12">
+            <button onclick="filterTools('all')" class="category-btn active px-6 py-2 rounded-full border-2 border-blue-600 bg-blue-600 text-white font-bold text-xs uppercase tracking-wider transition">Semua</button>
+            <button onclick="filterTools('ukur')" class="category-btn px-6 py-2 rounded-full border-2 border-gray-200 hover:border-blue-600 text-gray-600 font-bold text-xs uppercase tracking-wider transition">Ukur Tanah</button>
+            <button onclick="filterTools('pemetaan')" class="category-btn px-6 py-2 rounded-full border-2 border-gray-200 hover:border-blue-600 text-gray-600 font-bold text-xs uppercase tracking-wider transition">Pemetaan & SIG</button>
+            <button onclick="filterTools('pendukung')" class="category-btn px-6 py-2 rounded-full border-2 border-gray-200 hover:border-blue-600 text-gray-600 font-bold text-xs uppercase tracking-wider transition">Pendukung</button>
+        </div>
+
+        <div id="tool-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Items diisi oleh Javascript -->
+        </div>
+    </section>
+
+    <!-- Modal Login -->
+    <div id="login-modal" class="modal fixed inset-0 flex items-center justify-center z-[100]">
+        <div class="absolute inset-0 bg-navy/60 backdrop-blur-sm" onclick="toggleModal('login-modal')"></div>
+        <div class="bg-white w-full max-w-md mx-4 rounded-3xl shadow-2xl z-50 overflow-hidden">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-navy">Selamat Datang</h3>
+                        <p class="text-xs text-gray-500 mt-1">Masuk untuk mulai menyewa alat</p>
+                    </div>
+                    <button onclick="toggleModal('login-modal')" class="p-2 hover:bg-gray-100 rounded-full transition"><i class="fas fa-times text-gray-400"></i></button>
+                </div>
+                <form onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Email Gmail Aktif</label>
+                        <input type="email" id="login-email" required placeholder=" surveyor@gmail.com" class="w-full border-2 rounded-xl px-4 py-3 focus:border-blue-600 outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Kata Sandi</label>
+                        <input type="password" required placeholder="••••••••" class="w-full border-2 rounded-xl px-4 py-3 focus:border-blue-600 outline-none transition">
+                    </div>
+                    <button type="submit" class="w-full bg-navy text-white py-4 rounded-xl font-bold hover:bg-blue-900 transition shadow-lg transform active:scale-95">Masuk Sekarang</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Sewa (Booking) -->
+    <div id="booking-modal" class="modal fixed inset-0 flex items-center justify-center z-[100]">
+        <div class="absolute inset-0 bg-navy/60 backdrop-blur-sm" onclick="toggleModal('booking-modal')"></div>
+        <div class="bg-white w-full max-w-4xl mx-4 rounded-3xl shadow-2xl z-50 overflow-y-auto max-h-[90vh]">
+            <div class="p-8">
+                <div class="flex justify-between items-start border-b pb-6 mb-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-navy">Konfirmasi Pesanan</h3>
+                        <p class="text-blue-600 font-bold" id="modal-tool-name"></p>
+                    </div>
+                    <button onclick="toggleModal('booking-modal')" class="p-2 hover:bg-gray-100 rounded-full transition"><i class="fas fa-times text-gray-400 text-xl"></i></button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div class="space-y-6">
+                        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                            <h4 class="font-bold text-navy mb-6 flex items-center"><i class="fas fa-calendar-alt mr-2 text-blue-600"></i> Waktu & Lokasi</h4>
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="text-[10px] font-bold text-gray-400 uppercase">Tgl Mulai</label>
+                                    <input type="date" id="book-date" class="w-full mt-1 border rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-blue-600 outline-none">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold text-gray-400 uppercase">Durasi (Hari)</label>
+                                    <input type="number" id="duration" min="1" value="1" oninput="updateTotal()" class="w-full mt-1 border rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-blue-600 outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-bold text-gray-400 uppercase">Lokasi Pengiriman / Proyek</label>
+                                <textarea id="book-loc" class="w-full mt-1 border rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-blue-600 outline-none" rows="3" placeholder="Alamat lengkap lokasi proyek..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <h4 class="font-bold text-navy mb-4 flex items-center"><i class="fas fa-credit-card mr-2 text-blue-600"></i> Metode Pembayaran</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="selectPayment('qris')" id="pay-qris" class="payment-option border-2 p-3 rounded-2xl flex flex-col items-center hover:border-blue-400 transition bg-white">
+                                <i class="fas fa-qrcode text-xl mb-1"></i>
+                                <span class="text-[10px] font-bold uppercase">QRIS</span>
+                            </button>
+                            <button onclick="selectPayment('transfer')" id="pay-transfer" class="payment-option border-2 p-3 rounded-2xl flex flex-col items-center hover:border-blue-400 transition bg-white">
+                                <i class="fas fa-university text-xl mb-1"></i>
+                                <span class="text-[10px] font-bold uppercase">Transfer</span>
+                            </button>
+                        </div>
+
+                        <div id="payment-display" class="hidden">
+                            <div id="qris-area" class="hidden text-center p-6 bg-white rounded-2xl border-2 border-dashed border-gray-200">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=LandCare_Rent_Secure" alt="QRIS" class="mx-auto mb-4 qris-frame">
+                                <p class="text-sm font-black text-navy uppercase">Scan QRIS LandCare Rent</p>
+                            </div>
+                            <div id="bank-area" class="hidden p-6 bg-blue-600 text-white rounded-2xl shadow-lg relative overflow-hidden">
+                                <p class="text-[10px] opacity-70 uppercase font-bold mb-2">Virtual Account</p>
+                                <p class="text-2xl font-black tracking-widest mb-1">889 0123 4455</p>
+                                <p class="text-[10px] font-medium">PT LANDCARE RENT GERBANGKERTASUSILA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 pt-8 border-t flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div class="text-center md:text-left">
+                        <p class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-1">Tagihan Sewa</p>
+                        <p id="total-price" class="text-4xl font-black text-navy">Rp 0</p>
+                    </div>
+                    <button onclick="handleBooking()" id="confirm-btn" class="w-full md:w-auto bg-blue-600 text-white px-12 py-5 rounded-2xl font-bold hover:bg-blue-700 shadow-2xl transition-all flex items-center justify-center">
+                        <i class="fas fa-paper-plane mr-3 text-xl"></i> Konfirmasi ke Gmail
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white pt-20 pb-10">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12 text-center md:text-left">
+            <div class="space-y-6">
+                <div class="flex items-center space-x-2 justify-center md:justify-start">
+                    <i class="fas fa-mountain-sun text-3xl text-blue-400"></i>
+                    <span class="text-2xl font-bold tracking-wider">LandCare Rent</span>
+                </div>
+                <p class="text-blue-100/60 text-sm leading-relaxed">Partner terpercaya untuk penyewaan alat survey teknis berkualitas tinggi di Indonesia.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6">Navigasi</h4>
+                <ul class="space-y-4 text-blue-100/60 text-sm">
+                    <li><a href="#katalog">Katalog Alat</a></li>
+                    <li><a href="#syarat">Cara Sewa</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6">Lokasi</h4>
+                <ul class="space-y-4 text-blue-100/60 text-sm">
+                    <li>Gresik</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6">Hubungi Kami</h4>
+                 <a 
+href="https://wa.me/6285141729997?text=Halo%20LandCare%20Rent,%20saya%20ingin%20bertanya%20tentang%20penyewaan%20alat%20survey."
+target="_blank"
+class="order-btn">
++62 851-4172-9997
+</a>
+                <p class="text-blue-100/60 text-sm">LandCare Rent</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-navy text-white px-8 py-4 rounded-2xl shadow-2xl z-[300] hidden font-bold text-sm"></div>
+
+    <script>
+        const toolsData = [
+            // A. ALAT UKUR TANAH - Total Station
+            { id: 1, cat: 'ukur', name: 'Robotic Total Station Alpha R1', price: 750000, spec: 'Akurasi tinggi ±1 detik, Pelacakan otomatis (Auto Tracking), Kendali jarak jauh via kontroler nirkabel', func: 'Konstruksi & Tracking', img: 'https://www.alphageo-info.com/upload/img/GY564935078213/robotic-total-station-alpha-r1-1.jpeg?x-oss-process=image/format,webp/quality,Q_100' },
+            { id: 2, cat: 'ukur', name: 'Total Station Topcon GM 105', price: 650000, spec: 'Akurasi Sudut 5 detik, Jarak Pengukuran (Tanpa Prisma) 1000m, Jarak Pengukuran (Dengan Prisma) 5000m, Layar LCD dual-display, Koneksi Bluetooth, USB, SD Card, Perlindungan IP66 (Tahan air & debu), Baterai Li-ion, tahan hingga 14 jam', func: 'Survey Detail', img: 'https://images.tokopedia.net/img/cache/500-square/product-1/2020/1/7/36371803/36371803_39e3411e-948d-4424-a6d9-39fdeb927cb7_700_700' },
+            { id: 3, cat: 'ukur', name: 'Total Station Topcon GM 52', price: 450000, spec: 'Akurasi Sudut 2 detik, Daya Tahan Batre 14 Jam, Jarak Pengukuran (Tanpa Prisma) 500m, Jarak Pengukuran (Dengan Prisma) 4000m', func: 'Stake Out Lahan', img: 'https://www.solusigeospasial.co.id/wp-content/uploads/2024/08/topcon_gm52.jpg' },
+            
+            // A. ALAT UKUR TANAH - Theodolite Digital
+            { id: 4, cat: 'ukur', name: 'Theodolite Alpha Geo DE-2B', price: 150000, spec: 'Akurasi 2 detik, Lensa Teleskop 30x, Layar LCD Ganda"', func: 'Pengukuran Sudut', img: 'https://alphageo.id/wp-content/uploads/2025/12/alpha-z-2-300x300.webp' },
+            { id: 5, cat: 'ukur', name: 'Theodolite DT-305L', price: 300000, spec: 'Akurasi sudut 5 detik, lensa teleskop 30x, Laser Plummet', img: 'https://darmasakti.com/wp-content/uploads/2021/07/theodolite-digital-topcon-DT-305L-1200x1200.jpg' },
+            { id: 6, cat: 'ukur', name: 'Theodolite Ruide Disteo 23', price: 170000, spec: 'Akurasi Sudut 2 detik, lensa teleskop 30x, layar LCD ganda, dan perlindungan IP54', func: 'Survey Ruangan', img: 'https://indosurta.co.id/wp-content/uploads/2021/09/Ruide-Disteo-23-indosurta.webp' },
+            { id: 7, cat: 'ukur', name: 'Theodolite Ruide ET-02', price: 120000, spec: 'Akurasi sudut 2 detik, layar LCD ganda, lensa teleskop 30x, baterai tahan lama, serta perlindungan IP54', func: 'Leveling Dasar', img: 'https://multiaryakomunika.com/wp-content/uploads/2021/03/Digital-Theodolite-Ruide-ET-02.jpg' },
+            
+            // A. ALAT UKUR TANAH - Waterpass & GNSS
+            { id: 8, cat: 'ukur', name: 'Waterpass Leica NA520', price: 70000, spec: 'Magnification 32x', func: 'Beda Tinggi', img: 'https://www.sccssurvey.co.uk/media/catalog/product/cache/2412bf1066845f9fbbd3b1fa4251e6b8/l/e/leica_na500_right_front_2.jpg' },
+            { id: 9, cat: 'ukur', name: 'GPS Geodetik CHCNAV i89 Visual RTK', price: 1000000, spec: 'Sinyal GNSS GPS, GLONASS, Galileo, BeiDou, Akurasi RTK ±8mm + 1ppm (horizontal), Komunikasi Data 4G, Bluetooth, Wi-Fi, UHF Radio, Tahan Air/Debu IP67, Baterai 12 jam penggunaan, Berat 1.2 kg', func: 'Pemetaan Lahan', img: 'https://www.indonavtech.co.id/storage/products/01K3MP31750ABKZD158QNTVR16.png' },
+            { id: 12, cat: 'ukur', name: 'GPS Geodetik EFIX F7+', price: 550000, spec: 'Sinyal GNSS GPS, GLONASS, Galileo, BeiDou, Akurasi RTK ±8mm + 1ppm (horizontal), Komunikasi 4G, Bluetooth, Wi-Fi, UHF Radio, Tahan Air/Debu IP67, Baterai 12 jam penggunaan, Berat 1.3 kg', img: 'https://ueeshop.ly200-cdn.com/u_file/UPBH/UPBH030/2403/products/11/f5a3253dfe.png' },
+            { id: 11, cat: 'ukur', name: 'GPS Geodetik Spherefix SP30 Pro', price: 450000, spec: 'Sinyal GNSS GPS, GLONASS, Galileo, BeiDou, Akurasi RTK ±8mm + 1ppm (horizontal), Komunikasi 4G, Bluetooth, Wi-Fi, UHF Radio, Ketahanan IP67 (Tahan air & debu), Baterai Hingga 12 jam penggunaan, Berat 1.2 kg', func: 'Koneksi CORS', img: 'https://globalgpssystems.com/wp-content/uploads/2025/10/Spherefix-SP30-Pro-Front-facing-1-768x768.webp' },
+            
+            // B. ALAT PEMETAAN & SIG - Drone
+            { id: 12, cat: 'pemetaan', name: 'DJI Matrice 350 RTK', price: 2000000, spec: 'Transmisi DJI O3 Enterprise (Jangkauan 20 km), RTK Ya (Akurasi Sentimeter), Baterai TB65 (Hot-Swappable, 400 Siklus), Waktu Terbang Hingga 55 Menit, Sensor Obstacle Avoidance 6 Arah, Rating IP IP55 (Tahan Debu & Air), Payload Kamera Zenmuse H20T, L1, P1', func: 'Survei dan Pemetaan Presisi (Fotogrametri)', img: 'https://www-cdn.djiits.com/cms/uploads/3f33b79fc054eaf64bd357bf287069f9@374*374.png' },
+            { id: 13, cat: 'pemetaan', name: 'DJI Matrice 4E', price: 900000, spec: 'Drone flagship compact & cerdas dengan kamera zoom, thermal, dan laser rangefinder untuk mendukung inspeksi, keamanan, serta pencarian & penyelamatan siang/malam', func: 'Inspeksi Infrastruktur', img: ' https://halorobotics.com/wp-content/uploads/2025/01/m4t-shop-768x768.webp' },
+            { id: 14, cat: 'pemetaan', name: 'DJI Mavic 3 Enterprise', price: 500000, spec: 'DJI Mavic 3T dilengkapi kamera thermal dengan pengukuran suhu, peringatan panas, palet warna, dan isotherm, serta tampilan kamera thermal dan zoom hingga 28x secara berdampingan untuk analisis cepat dan akurat.', func: 'Fotogrametri Efisien', img: 'https://store.terra-drone.co.id/wp-content/uploads/2023/02/Mavic-3-Thermal-main-pict-1.png' },
+            { id: 15, cat: 'pemetaan', name: 'Drone DJI Matrice 400', price: 3000000, spec: 'Platform drone multi-payload terbaru untuk memenuhi kebutuhan industri seperti inspeksi, pemetaan, keamanan, hingga SAR', func: 'Survey & Surveillance', img: 'https://halorobotics.com/wp-content/uploads/2025/07/m400-herobg-768x768.webp' },
+            { id: 16, cat: 'pemetaan', name: 'Laser Distance Meter', price: 500000, spec: 'alat yang menggunakan sinar laser untuk mengukur jarak dengan cepat dan akurat. Cocok untuk keperluan konstruksi, inspeksi, dan survei', func: 'Ukur Jarak Cepat', img: 'https://ipqi.org/wp-content/uploads/2025/03/laser-distance-meter-atau-altimeter.jpg' },
+            
+            // C. PERALATAN PENDUKUNG
+            { id: 17, cat: 'pendukung', name: 'Prisma dan Tripod Set Leica', price: 50000, spec: 'Heavy Duty Stand', func: 'Aksesori Survey TS', img: 'https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?w=400' },
+            { id: 18, cat: 'pendukung', name: 'Pita Ukur', price: 20000, func: 'Mengukur bidang tanah', img: 'https://image.made-in-china.com/2f0j00jaqbvETGFrpt/100m-Long-Steel-Tape-Measure-Measuring-Ruler-Impact-Resistant-Woodworking-Tools.webp' },
+            { id: 19, cat: 'pendukung', name: 'Rambu Ukur 5m', price: 30000, spec: 'Alumunium Section', func: 'pengukuran beda tinggi antar titik di permukaan tanah', img: 'https://www.totalstationjakarta.com/wp-content/uploads/2020/06/rambu-ukur-3m-copy.png'},
+            { id: 20, cat: 'pendukung', name: 'Battery CHCNAV XB-2', price: 50000, spec: 'Spare High Capacity', func: 'Baterai GNSS', img: 'https://ae-pic-a1.aliexpress-media.com/kf/Sb397ba5ea22d4292b730ed41ac5231ff0.jpg' },
+            { id: 21, cat: 'pendukung', name: 'Battery Nikon BC-80', price: 30000, spec: 'Long Life', func: 'Baterai Total Station', img: 'https://p19-images-sign-sg.tokopedia-static.net/tos-alisg-i-aphluv4xwc-sg/img/product-1/2019/8/29/147822/147822_3743eb48-4200-4e26-9656-2d6b3484a9fe_550_550~tplv-aphluv4xwc-resize-jpeg:700:0.jpeg?lk3s=0ccea506&x-expires=1768316771&x-signature=eyrZ6cMNi94qgHAIrxzgwa1Rx3A%3D&x-signature-webp=oAKZU96m7MfAlW%2Bj9sLxfuDp4qU%3D' },
+            { id: 22, cat: 'pendukung', name: 'Battery Pentax BL-200', price: 50000, spec: 'Rechargeable Li-ion', func: 'Baterai Total Station', img: 'https://adhijasa.com/wp-content/uploads/2022/02/Jual-Baterai-Pentax-10002-BL-200-CV.-ADHI-JASA-11.jpg' },
+            { id: 23, cat: 'pendukung', name: 'Battery Topcon BT-65Q', price: 50000, spec: 'High Capacity BT-65Q', func: 'Baterai Total Station', img: 'https://adhijasa.com/wp-content/uploads/2022/02/Jual-Baterai-Topcon-BT65QA-CV.-Adhi-Jasa1.jpg' }
+        ];
+
+        
+
+        let isLoggedIn = false;
+        let currentUserEmail = "";
+        let currentToolPrice = 0;
+
+        function renderTools(filter = 'all') {
+            const grid = document.getElementById('tool-grid');
+            grid.innerHTML = '';
+            const filtered = filter === 'all' ? toolsData : toolsData.filter(t => t.cat === filter);
+
+            filtered.forEach(tool => {
+                grid.innerHTML += `
+                    <div class="group bg-white rounded-3xl shadow-sm hover:shadow-2xl border border-gray-100 overflow-hidden transition-all duration-500 flex flex-col transform hover:-translate-y-2">
+                        <div class="relative h-48 bg-gray-100 overflow-hidden">
+                            <img src="${tool.img}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                            <div class="absolute top-4 left-4 bg-blue-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase italic">Ready</div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="font-black text-navy leading-tight mb-2 text-base uppercase italic">${tool.name}</h3>
+                            <p class="text-[10px] text-blue-600 font-bold uppercase mb-4 tracking-tighter italic"><i class="fas fa-tag mr-1"></i>${tool.func}</p>
+                            <div class="bg-blue-50 p-3 rounded-xl mb-6">
+                                <p class="text-[10px] text-blue-800 font-bold leading-none mb-1 uppercase tracking-tighter">Spek Singkat</p>
+                                <p class="text-[11px] text-blue-900/70 font-medium italic line-clamp-2">${tool.spec}</p>
+                            </div>
+                            <div class="mt-auto pt-4 border-t border-gray-100 flex items-center justify-between">
+                                <div>
+                                    <p class="text-[9px] text-gray-400 uppercase font-bold tracking-widest">Harga / Hari</p>
+                                    <p class="text-navy font-black text-lg">Rp ${tool.price.toLocaleString()}</p>
+                                </div>
+                                <button onclick="attemptBooking(${tool.id})" class="bg-navy text-white w-10 h-10 rounded-2xl hover:bg-blue-600 transition shadow-lg flex items-center justify-center">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterTools(cat) {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-blue-600', 'text-white', 'border-blue-600');
+                btn.classList.add('border-gray-200', 'text-gray-600');
+            });
+            const activeBtn = event.currentTarget;
+            activeBtn.classList.add('active', 'bg-blue-600', 'text-white', 'border-blue-600');
+            renderTools(cat);
+        }
+
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.toggle('active');
+            document.body.classList.toggle('modal-active');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            isLoggedIn = true;
+            currentUserEmail = document.getElementById('login-email').value;
+            document.getElementById('nav-auth-section').innerHTML = `
+                <div class="flex items-center space-x-3 bg-blue-500/10 px-4 py-2 rounded-xl border border-blue-500/20">
+                    <i class="fas fa-user-circle text-blue-600"></i>
+                    <span class="text-xs font-bold text-blue-600">${currentUserEmail.split('@')[0]}</span>
+                </div>
+            `;
+            toggleModal('login-modal');
+            showToast("Login Berhasil!");
+        }
+
+        function attemptBooking(id) {
+            if (!isLoggedIn) {
+                showToast("Harap Login Terlebih Dahulu!");
+                toggleModal('login-modal');
+                return;
+            }
+            const tool = toolsData.find(t => t.id === id);
+            currentToolPrice = tool.price;
+            document.getElementById('modal-tool-name').innerText = tool.name;
+            updateTotal();
+            toggleModal('booking-modal');
+        }
+
+        function updateTotal() {
+            const days = document.getElementById('duration').value || 1;
+            const total = currentToolPrice * days;
+            document.getElementById('total-price').innerText = 'Rp ' + total.toLocaleString();
+        }
+
+        function selectPayment(method) {
+            document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+            document.getElementById('pay-' + method).classList.add('selected');
+            document.getElementById('payment-display').classList.remove('hidden');
+            document.getElementById('qris-area').classList.toggle('hidden', method !== 'qris');
+            document.getElementById('bank-area').classList.toggle('hidden', method !== 'transfer');
+        }
+
+        function handleBooking() {
+            const btn = document.getElementById('confirm-btn');
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-3"></i> Memproses...';
+            setTimeout(() => {
+                toggleModal('booking-modal');
+                showToast("Invoice Terkirim ke Gmail Anda!");
+                btn.innerHTML = '<i class="fas fa-paper-plane mr-3 text-xl"></i> Konfirmasi ke Gmail';
+            }, 1500);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        window.onload = () => renderTools();
+    </script>
+</body>
+</html>
